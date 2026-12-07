@@ -1,11 +1,13 @@
 # 2026-W50 Weekly Simulation & Code Reproduction Summary
 
-- Total Verified Benchmarks in Portfolio: **8**
-- Auto-generated on `2026-12-08T02:09:39`
+- Total Verified Benchmarks in Portfolio: **10**
+- Auto-generated on `2026-12-08T07:59:52`
 
 
 | Date | Track | Experiment | Verdict | Key Quantitative Result | Source Code |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-08 | `zeroshot_ik_force` | **跨尺度异构(移动升降+转动)6/7-DOF 臂：JAI 尺度不变高斯牛顿 Zero-Shot IK + 动力学一致力控零空间 vs 标准 DLS 与一阶梯度 IK** | `VERIFIED` | 8 Cross-Scale Prismatic/Revolute Arms Zero-Shot Sweep RMSE: 2.573 mm (-97.63% vs DLS 108.699 mm, SGD 191.61 mm), 12-N Wall Force RMSE: 3.075 N (-13.43% vs DLS 3.552 N), Solve: 0.585 ms | [`benchmarks/zeroshot_ik_force/exp10_jai_diff_ik_nullspace_force.py`](benchmarks/zeroshot_ik_force/exp10_jai_diff_ik_nullspace_force.py) |
+| 2026-12-08 | `wheeled_legged_stiffness` | **22-DOF 全三维四轮足非对称凹凸路障：零空间凝聚逆动力学 MPC + 力矩反馈刚度策略 vs WBC 基线与固定 PD** | `VERIFIED` | Roll Acc RMS: 14.8963 rad/s^2 (-25.48% vs PD 19.9891, WBC 17.331), Pitch Acc RMS: 12.7786 rad/s^2 (-23.97%), Max Roll: 12.027 deg, Height RMSE: 21.502 mm, Solve: 1.0183 ms | [`benchmarks/wheeled_legged_stiffness/exp09_nullspace_idmpc_wheeled_quadruped.py`](benchmarks/wheeled_legged_stiffness/exp09_nullspace_idmpc_wheeled_quadruped.py) |
 | 2026-12-08 | `mpc_arm_compliance` | **全栈耦合验证：四轮足 2.6-4.3 Hz 颠簸下仿生 VOR 主动感知头部 + 基座前馈移动接触 MPC** | `VERIFIED` | VOR Gaze RMS: 0.1248 deg (-97.84% vs Fixed 5.7777 deg), Force RMSE: 2.8765 N (-90.5% vs Blind 30.291 N, Fixed-Head MPC 3.2985 N), Contact Loss: 1.76%, Solve: 0.4207 ms | [`benchmarks/mpc_arm_compliance/exp08_vor_head_mobile_contact_mpc.py`](benchmarks/mpc_arm_compliance/exp08_vor_head_mobile_contact_mpc.py) |
 | 2026-12-07 | `mpc_arm_compliance` | **构型依赖曲柄机构操作（CoRL 2026 复现与升级）：滚动局部约束分解阻抗 MPC vs 静态包络 CDIC vs 各向同性阻抗** | `VERIFIED` | Rolling CDIC-MPC ICF: 1.7927 Ns (0.1x of Iso 17.9569 Ns, vs CoRL26 Static-Env 1.0x), 95th-Pct Force: 1.9717 N (vs Iso 9.8243 N), Sweep: 79.82 deg (99.5%), Solve: 0.1982 ms | [`benchmarks/mpc_arm_compliance/exp07_constraint_decomposed_mpc_articulated.py`](benchmarks/mpc_arm_compliance/exp07_constraint_decomposed_mpc_articulated.py) |
 | 2026-12-07 | `zeroshot_ik_force` | **跨 12 种随机 5/6/7-DOF 空间构型机械臂：Zero-Shot 旋量微分 IK + 惯量一致零空间力柔顺 vs 刚性伪逆关节 PD（肘部 20 N 外推抗扰）** | `VERIFIED` | 12 Unseen 5-7DoF Arms Zero-Shot EE RMSE: 6.345 mm (vs Rigid 86.952 mm), Elbow Compliant Yield: 52.8 mm (vs Rigid 103.62 mm), Peak Torque: 32.991 Nm (vs 55.0 Nm), Solve: 0.3379 ms | [`benchmarks/zeroshot_ik_force/exp06_zeroshot_ik_nullspace_compliance.py`](benchmarks/zeroshot_ik_force/exp06_zeroshot_ik_nullspace_compliance.py) |
